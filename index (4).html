@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b1b" />
+  <title>S I R I U S — Independent technology team</title>
+  <style>
+    /* =========================================================
+       SIRIUS — EDITABLE THEME
+       Change these variables to recolor the whole website.
+       ========================================================= */
+    :root {
+      --bg: #080b1b;
+      --bg-soft: #0e1430;
+      --surface: rgba(17, 25, 54, .68);
+      --surface-strong: #111a38;
+      --text: #eef3ff;
+      --muted: #9aa8ca;
+      --primary: #8daeff;
+      --secondary: #a78bfa;
+      --accent: #6fffe9;
+      --border: rgba(171, 193, 255, .16);
+      --space-image: url("assets/space.jpg"); /* Replace with your uploaded space image */
+      --radius: 22px;
+      --content-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -3;
+      background-image: linear-gradient(180deg, rgba(7,10,25,.58), rgba(7,10,25,.86)), var(--space-image);
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.08);
+      will-change: transform;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(87,121,255,.15), transparent 38%),
+        radial-gradient(ellipse at 88% 38%, rgba(151,91,255,.13), transparent 34%),
+        linear-gradient(180deg, rgba(8,11,27,.2), var(--bg) 95%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--content-width), calc(100% - 44px)); margin-inline: auto; }
+    .noise {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: fixed; z-index: 20; top: 0; left: 0; right: 0;
+      border-bottom: 1px solid transparent; transition: .3s ease;
+    }
+    .topbar.scrolled { background: rgba(8,11,27,.78); backdrop-filter: blur(18px); border-color: var(--border); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; letter-spacing: .31em; font-weight: 800; white-space: nowrap; }
+    .brand-mark {
+      width: 29px; height: 29px; border: 1px solid rgba(141,174,255,.6); border-radius: 50%;
+      display: grid; place-items: center; color: var(--accent); font-size: 13px; letter-spacing: 0;
+      box-shadow: 0 0 24px rgba(111,255,233,.12), inset 0 0 14px rgba(141,174,255,.14);
+    }
+    .nav-links { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: 13px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .languages { display: flex; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: rgba(10,15,35,.6); }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); padding: 7px 9px; border-radius: 999px; font-size: 10px; cursor: pointer; transition: .2s; }
+    .lang-btn.active { color: #08111d; background: var(--accent); font-weight: 800; }
+    .menu-btn { display: none; border: 1px solid var(--border); color: var(--text); background: var(--surface); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
+
+    .hero { min-height: 790px; min-height: min(900px, 100svh); display: flex; align-items: center; position: relative; padding: 140px 0 100px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 45px; }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    h1 { font-size: clamp(54px, 8.5vw, 112px); line-height: .92; letter-spacing: -.075em; margin: 28px 0 25px; font-weight: 750; }
+    h1 .spaced { display: block; letter-spacing: .16em; font-size: .67em; margin-top: 16px; color: transparent; -webkit-text-stroke: 1px rgba(219,229,255,.78); }
+    .hero-copy { max-width: 540px; color: var(--muted); line-height: 1.8; font-size: 16px; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; margin-top: 35px; flex-wrap: wrap; }
+    .button { display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: transform .25s, box-shadow .25s, background .25s; cursor: pointer; }
+    .button:hover { transform: translateY(-3px); }
+    .button.primary { color: #08111d; background: var(--accent); box-shadow: 0 8px 34px rgba(111,255,233,.17); }
+    .button.primary:hover { box-shadow: 0 10px 42px rgba(111,255,233,.3); }
+    .button.ghost { border: 1px solid var(--border); color: var(--text); background: rgba(15,22,48,.48); }
+    .button .arrow { font-size: 17px; }
+    .hero-visual { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(390px, 78vw); aspect-ratio: 1; border: 1px solid rgba(161,184,255,.22); border-radius: 50%; transform: rotate(-24deg) scaleY(.55); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(161,184,255,.13); border-radius: 50%; inset: 25px -25px; }
+    .orbit::after { inset: -25px 25px; transform: rotate(55deg); }
+    /* ---------- STAR (Sirius) ---------- */
+    .star-wrap { position: relative; width: 300px; aspect-ratio: 1; display: grid; place-items: center; animation: float 7s ease-in-out infinite; }
+    .star { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(var(--star-rot, 0deg)); transition: transform .25s ease-out; will-change: transform; }
+    .star-halo {
+      position: absolute; inset: -12%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(190,215,255,.38) 0, rgba(120,160,255,.18) 28%, rgba(111,255,233,.05) 48%, transparent 68%);
+      animation: twinkle-halo 5.3s ease-in-out infinite;
+    }
+    .star-core {
+      position: absolute; width: 74px; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0, #fff 22%, #dbe8ff 38%, rgba(141,174,255,.6) 58%, transparent 74%);
+      box-shadow: 0 0 40px 10px rgba(180,208,255,.55), 0 0 110px 34px rgba(110,150,255,.32);
+      animation: twinkle-core 3.1s ease-in-out infinite;
+    }
+    .star-ray {
+      --a: 0deg; --len: 1;
+      position: absolute; left: 0; right: 0; top: 50%; height: 4px;
+      background: radial-gradient(ellipse at center, #fff 0, rgba(190,215,255,.75) 22%, rgba(130,165,255,.28) 48%, transparent 72%);
+      transform: translateY(-50%) rotate(var(--a)) scaleX(var(--len));
+      animation: twinkle-ray 4.2s ease-in-out infinite;
+    }
+    .star-ray.r2 { --a: 90deg; animation-duration: 3.7s; animation-delay: -1.1s; }
+    .star-ray.r3 { --a: 45deg; --len: .55; height: 3px; animation-duration: 5.1s; animation-delay: -2.3s; }
+    .star-ray.r4 { --a: 135deg; --len: .55; height: 3px; animation-duration: 4.6s; animation-delay: -.6s; }
+    .satellite { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 22px var(--accent); top: 16%; right: 13%; }
+    .orbit-label { position: absolute; bottom: 11%; left: 4%; color: var(--muted); font-size: 10px; letter-spacing: .2em; }
+    .hero-index { position: absolute; right: 0; bottom: 4%; color: rgba(188,204,255,.45); font-size: 10px; letter-spacing: .22em; writing-mode: vertical-rl; }
+    .scroll-cue { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 9px; letter-spacing: .22em; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .scroll-cue span { height: 35px; width: 1px; background: linear-gradient(var(--accent), transparent); animation: pulse 1.8s infinite; }
+
+    section { padding: 115px 0; position: relative; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 42px; }
+    .section-kicker { color: var(--accent); text-transform: uppercase; font-size: 10px; letter-spacing: .24em; margin-bottom: 15px; }
+    h2 { font-size: clamp(35px, 5vw, 58px); letter-spacing: -.055em; line-height: 1.05; margin: 0; }
+    .section-description { max-width: 390px; color: var(--muted); line-height: 1.7; font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .about-statement { font-size: clamp(24px, 3vw, 38px); line-height: 1.28; letter-spacing: -.04em; max-width: 540px; }
+    .about-statement em { color: var(--primary); font-style: normal; }
+    .about-text { color: var(--muted); line-height: 1.85; font-size: 14px; margin-top: 24px; max-width: 500px; }
+    .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .principle { padding: 22px; border: 1px solid var(--border); border-radius: 17px; background: linear-gradient(145deg, rgba(28,39,78,.48), rgba(12,17,39,.35)); min-height: 145px; }
+    .principle-number { color: var(--accent); font-size: 10px; letter-spacing: .15em; }
+    .principle h3 { margin: 24px 0 8px; font-size: 15px; }
+    .principle p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+
+    .work-section { background: linear-gradient(180deg, transparent, rgba(10,14,34,.7) 12%, rgba(10,14,34,.7) 88%, transparent); }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { border: 1px solid var(--border); background: rgba(14,20,45,.65); border-radius: var(--radius); overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
+    .project-card:hover { transform: translateY(-7px); border-color: rgba(141,174,255,.5); box-shadow: 0 20px 60px rgba(0,0,0,.22); }
+    .project-image { aspect-ratio: 1 / 1; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 40%, rgba(141,174,255,.3), rgba(30,38,82,.4) 40%, #10162f 75%); }
+    .project-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s; }
+    .project-card:hover .project-image img { transform: scale(1.06); }
+    .image-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(214,226,255,.58); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .project-image img:not([src=""]) + .image-placeholder { display: none; }
+    .project-content { padding: 21px 21px 23px; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project-tag { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+    .project-year { color: var(--muted); font-size: 10px; }
+    .project-content h3 { margin: 18px 0 9px; font-size: 20px; letter-spacing: -.03em; }
+    .project-content p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; min-height: 42px; }
+    .project-link { display: inline-flex; margin-top: 20px; color: var(--accent); font-size: 11px; gap: 9px; align-items: center; }
+    .empty-work { grid-column: 1/-1; border: 1px dashed var(--border); border-radius: var(--radius); padding: 40px; color: var(--muted); text-align: center; }
+
+    .contact-panel { position: relative; border: 1px solid rgba(141,174,255,.25); border-radius: 28px; padding: clamp(28px, 6vw, 68px); overflow: hidden; background: linear-gradient(120deg, rgba(35,48,99,.62), rgba(19,23,56,.72)); }
+    .contact-panel::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -100px; top: -230px; background: radial-gradient(circle, rgba(111,255,233,.14), transparent 68%); pointer-events: none; }
+    .contact-panel h2 { max-width: 650px; }
+    .contact-bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 35px; }
+    .contact-bottom p { max-width: 400px; color: var(--muted); line-height: 1.7; font-size: 13px; }
+    footer { padding: 32px 0 42px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: var(--text); letter-spacing: .28em; font-weight: 800; }
+    .footer-note { text-align: right; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-15px) rotate(-4deg); } }
+    @keyframes twinkle-core {
+      0%,100% { opacity: 1; transform: scale(1); filter: brightness(1.1); }
+      18% { opacity: .78; transform: scale(.92); filter: brightness(.9); }
+      40% { opacity: 1; transform: scale(1.08); filter: brightness(1.35); }
+      62% { opacity: .85; transform: scale(.96); filter: brightness(1); }
+      80% { opacity: .95; transform: scale(1.04); filter: brightness(1.2); }
+    }
+    @keyframes twinkle-ray {
+      0%,100% { opacity: .95; transform: translateY(-50%) rotate(var(--a)) scaleX(var(--len)); }
+      25% { opacity: .45; transform: translateY(-50%) rotate(var(--a)) scaleX(calc(var(--len) * .82)); }
+      50% { opacity: 1; transform: translateY(-50%) rotate(var(--a)) scaleX(calc(var(--len) * 1.05)); }
+      75% { opacity: .55; transform: translateY(-50%) rotate(var(--a)) scaleX(calc(var(--len) * .88)); }
+    }
+    @keyframes twinkle-halo {
+      0%,100% { opacity: .9; transform: scale(1); }
+      50% { opacity: .55; transform: scale(.94); }
+    }
+    @keyframes pulse { 0%,100% { opacity: .35; transform: scaleY(.75); } 50% { opacity: 1; transform: scaleY(1); } }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 16px; }
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 10px; }
+      .hero-visual { transform: scale(.8); }
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, var(--content-width)); }
+      .nav { height: 68px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 16px; right: 16px; padding: 18px; flex-direction: column; align-items: stretch; gap: 0; background: rgba(10,14,33,.96); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(20px); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 6px; }
+      .lang-btn { padding: 7px 7px; }
+      .brand { font-size: 12px; letter-spacing: .23em; gap: 8px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .hero { min-height: auto; padding: 145px 0 105px; }
+      .hero-grid { display: block; }
+      h1 { font-size: clamp(54px, 16vw, 86px); }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { min-height: 300px; margin: 20px auto -20px; transform: scale(.76); }
+      .orbit-label { left: 0; bottom: 0; }
+      .hero-index { display: none; }
+      .scroll-cue { bottom: 25px; }
+      section { padding: 78px 0; }
+      .section-head { display: block; margin-bottom: 30px; }
+      .section-description { margin-top: 18px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .work-grid { grid-template-columns: 1fr; gap: 14px; }
+      .project-content p { min-height: 0; }
+      .contact-bottom { display: block; }
+      .contact-bottom .button { margin-top: 12px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .star-halo, .star-core, .star-ray { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Sirius home"><span class="brand-mark">✦</span><span>S I R I U S</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="navAbout">О команде</a>
+        <a href="#work" data-i18n="navWork">Проекты</a>
+        <a href="#contact" data-i18n="navContact">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <div class="languages" aria-label="Language">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="ky">KG</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy-block reveal">
+          <div class="eyebrow" data-i18n="heroEyebrow">Независимая команда технологий</div>
+          <h1>BEYOND<br>THE <span class="spaced">KNOWN.</span></h1>
+          <p class="hero-copy" data-i18n="heroText">Мы исследуем цифровые горизонты на пересечении искусственного интеллекта, технологий и смелых идей. Создаём проекты, которые расширяют границы возможного.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work"><span data-i18n="heroButton">Исследовать проекты</span><span class="arrow">↗</span></a>
+            <a class="button ghost" href="#about" data-i18n="heroMore">О команде</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="orbit"></div><div class="star-wrap"><div class="star" id="star"><div class="star-halo"></div><div class="star-ray"></div><div class="star-ray r2"></div><div class="star-ray r3"></div><div class="star-ray r4"></div><div class="star-core"></div></div></div><div class="satellite"></div>
+          <div class="orbit-label">01 / EXPLORATION</div>
+        </div>
+      </div>
+      <div class="hero-index">SIRIUS — EST. IN CURIOSITY</div>
+      <div class="scroll-cue"><span></span><div data-i18n="scroll">ЛИСТАЙТЕ ВНИЗ</div></div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="section-kicker" data-i18n="aboutKicker">01 / Миссия</div><h2 data-i18n="aboutTitle">Любопытство —<br>наш двигатель.</h2></div>
+          <p class="section-description" data-i18n="aboutIntro">SIRIUS — команда, которая превращает интерес к сложным технологиям в реальные цифровые продукты и эксперименты.</p>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="about-statement" data-i18n="statement">Мы смотрим на технологии не как на инструменты, а как на <em>новые пространства для открытий.</em></div>
+            <p class="about-text" data-i18n="aboutText">Нас объединяет желание разбираться в том, как устроен цифровой мир, проверять идеи на практике и создавать собственные решения. От первых прототипов до полноценных продуктов — каждый проект для нас новый горизонт.</p>
+          </div>
+          <div class="principles reveal">
+            <article class="principle"><div class="principle-number">[ 01 ]</div><h3 data-i18n="p1Title">Исследование</h3><p data-i18n="p1Text">Изучаем новое, задаём вопросы и не боимся сложных задач.</p></article>
+            <article class="principle"><div class="principle-number">[ 02 ]</div><h3 data-i18n="p2Title">Инновации</h3><p data-i18n="p2Text">Используем технологии, чтобы воплощать необычные идеи.</p></article>
+            <article class="principle"><div class="principle-number">[ 03 ]</div><h3 data-i18n="p3Title">Интеллект</h3><p data-i18n="p3Text">Соединяем логику, креативность и возможности ИИ.</p></article>
+            <article class="principle"><div class="principle-number">[ 04 ]</div><h3 data-i18n="p4Title">Единство</h3><p data-i18n="p4Text">Двигаемся вперёд благодаря обмену знаниями и идеями.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="section-kicker" data-i18n="workKicker">02 / Портфолио</div><h2 data-i18n="workTitle">Создано в SIRIUS.</h2></div>
+          <p class="section-description" data-i18n="workIntro">Эксперименты, инструменты и цифровые продукты. Каждая работа — отдельная точка на нашей карте.</p>
+        </div>
+        <div class="work-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="section-kicker" data-i18n="contactKicker">03 / Следующий шаг</div>
+          <h2 data-i18n="contactTitle">У хороших идей нет границ.</h2>
+          <div class="contact-bottom">
+            <p data-i18n="contactText">Есть идея, предложение или желание создать что-то необычное вместе? Будем рады начать разговор.</p>
+            <!-- Replace the email address below with your team's real contact. -->
+            <a class="button primary" href="mailto:hello@sirius.team"><span data-i18n="contactButton">Связаться с нами</span><span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">S I R I U S</div>
+      <div data-i18n="footer">Исследуем. Создаём. Выходим за пределы известного.</div>
+      <div class="footer-note">© <span id="year"></span> SIRIUS / ALL SYSTEMS NOMINAL</div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       SIRIUS CONFIG
+       Add, remove or edit portfolio cards here.
+       image: square image path (recommended 800x800).
+       labelColor: any CSS color (hex, rgb, etc.).
+       url: project destination.
+       ========================================================= */
+    const SIRIUS_CONFIG = {
+      projects: [
+        {
+          title: "Project Nebula",
+          url: "https://example.com",
+          label: "AI / Research",
+          labelColor: "#8daeff",
+          image: "assets/project-nebula.jpg",
+          year: "2026",
+          description: {
+            ru: "Эксперимент на пересечении искусственного интеллекта и новых цифровых инструментов.",
+            ky: "Жасалма интеллект жана жаңы санариптик куралдардын кесилишиндеги эксперимент.",
+            en: "An experiment at the intersection of artificial intelligence and new digital tools."
+          }
+        },
+        {
+          title: "Project Orbit",
+          url: "https://example.com",
+          label: "Development",
+          labelColor: "#6fffe9",
+          image: "assets/project-orbit.jpg",
+          year: "2026",
+          description: {
+            ru: "Цифровой продукт, созданный для того, чтобы превратить сложную задачу в простой опыт.",
+            ky: "Татаал тапшырманы жөнөкөй тажрыйбага айландыруу үчүн түзүлгөн санариптик продукт.",
+            en: "A digital product designed to turn a complex task into a simple experience."
+          }
+        },
+        {
+          title: "Project Singularity",
+          url: "https://example.com",
+          label: "Technology",
+          labelColor: "#c4a2ff",
+          image: "assets/project-singularity.jpg",
+          year: "2026",
+          description: {
+            ru: "Исследование новых подходов, прототипирование и поиск нестандартных решений.",
+            ky: "Жаңы ыкмаларды изилдөө, прототип түзүү жана өзгөчө чечимдерди издөө.",
+            en: "Exploring new approaches, prototyping, and finding unconventional solutions."
+          }
+        }
+      ]
+    };
+
+    const translations = {
+      ru: {
+        navAbout:"О команде", navWork:"Проекты", navContact:"Контакты",
+        heroEyebrow:"Независимая команда технологий",
+        heroText:"Мы исследуем цифровые горизонты на пересечении искусственного интеллекта, технологий и смелых идей. Создаём проекты, которые расширяют границы возможного.",
+        heroButton:"Исследовать проекты", heroMore:"О команде", scroll:"ЛИСТАЙТЕ ВНИЗ",
+        aboutKicker:"01 / Миссия", aboutTitle:"Любопытство —<br>наш двигатель.",
+        aboutIntro:"SIRIUS — команда, которая превращает интерес к сложным технологиям в реальные цифровые продукты и эксперименты.",
+        statement:"Мы смотрим на технологии не как на инструменты, а как на <em>новые пространства для открытий.</em>",
+        aboutText:"Нас объединяет желание разбираться в том, как устроен цифровой мир, проверять идеи на практике и создавать собственные решения. От первых прототипов до полноценных продуктов — каждый проект для нас новый горизонт.",
+        p1Title:"Исследование",p1Text:"Изучаем новое, задаём вопросы и не боимся сложных задач.",
+        p2Title:"Инновации",p2Text:"Используем технологии, чтобы воплощать необычные идеи.",
+        p3Title:"Интеллект",p3Text:"Соединяем логику, креативность и возможности ИИ.",
+        p4Title:"Единство",p4Text:"Двигаемся вперёд благодаря обмену знаниями и идеями.",
+        workKicker:"02 / Портфолио",workTitle:"Создано в SIRIUS.",
+        workIntro:"Эксперименты, инструменты и цифровые продукты. Каждая работа — отдельная точка на нашей карте.",
+        openProject:"Открыть проект", contactKicker:"03 / Следующий шаг",
+        contactTitle:"У хороших идей нет границ.",
+        contactText:"Есть идея, предложение или желание создать что-то необычное вместе? Будем рады начать разговор.",
+        contactButton:"Связаться с нами", footer:"Исследуем. Создаём. Выходим за пределы известного.",
+        imageFallback:"ИЗОБРАЖЕНИЕ ПРОЕКТА"
+      },
+      ky: {
+        navAbout:"Команда", navWork:"Долбоорлор", navContact:"Байланыш",
+        heroEyebrow:"Көз карандысыз технологиялык команда",
+        heroText:"Биз жасалма интеллекттин, технологиялардын жана тайманбас идеялардын кесилишиндеги санариптик мейкиндикти изилдейбиз. Мүмкүнчүлүктөрдүн чегин кеңейткен долбоорлорду жаратабыз.",
+        heroButton:"Долбоорлорду көрүү", heroMore:"Команда жөнүндө", scroll:"ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ",
+        aboutKicker:"01 / Максат", aboutTitle:"Кызыгуу —<br>биздин күчүбүз.",
+        aboutIntro:"SIRIUS — татаал технологияларга болгон кызыгууну чыныгы санариптик продукттарга жана эксперименттерге айландырган команда.",
+        statement:"Биз технологияны жөн гана курал катары эмес, <em>жаңы ачылыштардын мейкиндиги</em> катары көрөбүз.",
+        aboutText:"Бизди санариптик дүйнөнүн түзүлүшүн түшүнүү, идеяларды практикада текшерүү жана өз чечимдерибизди жаратуу каалоосу бириктирет. Алгачкы прототиптен даяр продуктка чейин — ар бир долбоор биз үчүн жаңы горизонт.",
+        p1Title:"Изилдөө",p1Text:"Жаңы нерселерди үйрөнүп, суроо берип, татаал маселелерден качпайбыз.",
+        p2Title:"Инновация",p2Text:"Өзгөчө идеяларды ишке ашыруу үчүн технологияларды колдонобуз.",
+        p3Title:"Интеллект",p3Text:"Логиканы, чыгармачылыкты жана ЖИ мүмкүнчүлүктөрүн бириктиребиз.",
+        p4Title:"Биримдик",p4Text:"Билим жана идеялар менен бөлүшүп, алдыга жылабыз.",
+        workKicker:"02 / Портфолио",workTitle:"SIRIUS тарабынан түзүлгөн.",
+        workIntro:"Эксперименттер, куралдар жана санариптик продукттар. Ар бир иш — биздин картадагы өзүнчө чекит.",
+        openProject:"Долбоорду ачуу", contactKicker:"03 / Кийинки кадам",
+        contactTitle:"Жакшы идеялардын чеги жок.",
+        contactText:"Идеяңыз, сунушуңуз же бирге өзгөчө нерсе жаратуу каалооңуз барбы? Сүйлөшүүнү баштоого кубанычтабыз.",
+        contactButton:"Биз менен байланышуу", footer:"Изилдейбиз. Жаратабыз. Белгисиздиктин чегинен чыгабыз.",
+        imageFallback:"ДОЛБООРДУН СҮРӨТҮ"
+      },
+      en: {
+        navAbout:"About", navWork:"Projects", navContact:"Contact",
+        heroEyebrow:"Independent technology collective",
+        heroText:"We explore digital frontiers where artificial intelligence, technology, and bold ideas meet. We build projects that expand the boundaries of what is possible.",
+        heroButton:"Explore projects", heroMore:"About us", scroll:"SCROLL TO EXPLORE",
+        aboutKicker:"01 / Mission", aboutTitle:"Curiosity is<br>our engine.",
+        aboutIntro:"SIRIUS is a team turning curiosity about complex technologies into real digital products and experiments.",
+        statement:"We see technology not merely as a tool, but as <em>new territory for discovery.</em>",
+        aboutText:"We are united by a desire to understand how the digital world works, test ideas in practice, and build our own solutions. From first prototypes to complete products, every project is a new horizon.",
+        p1Title:"Exploration",p1Text:"We learn, ask questions, and embrace complex challenges.",
+        p2Title:"Innovation",p2Text:"We use technology to bring unusual ideas to life.",
+        p3Title:"Intelligence",p3Text:"We combine logic, creativity, and the potential of AI.",
+        p4Title:"Unity",p4Text:"We move forward by sharing knowledge and ideas.",
+        workKicker:"02 / Portfolio",workTitle:"Made at SIRIUS.",
+        workIntro:"Experiments, tools, and digital products. Every project is a new point on our map.",
+        openProject:"Explore project", contactKicker:"03 / Next step",
+        contactTitle:"Great ideas have no borders.",
+        contactText:"Have an idea, a proposal, or want to create something unusual together? We'd love to start a conversation.",
+        contactButton:"Get in touch", footer:"We explore. We create. We go beyond the known.",
+        imageFallback:"PROJECT IMAGE"
+      }
+    };
+
+    let currentLanguage = "ru";
+
+    function renderProjects() {
+      const grid = document.getElementById("projectGrid");
+      const t = translations[currentLanguage];
+      if (!SIRIUS_CONFIG.projects.length) {
+        grid.innerHTML = `<div class="empty-work">Portfolio projects will appear here.</div>`;
+        return;
+      }
+      grid.innerHTML = SIRIUS_CONFIG.projects.map((project) => {
+        const description = project.description?.[currentLanguage] || project.description?.en || "";
+        const safeUrl = project.url || "#";
+        const safeImage = project.image || "";
+        return `
+          <article class="project-card reveal">
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="${project.title}">
+              <div class="project-image">
+                ${safeImage ? `<img src="${safeImage}" alt="${project.title}" loading="lazy" onerror="this.style.display='none'">` : ""}
+                <div class="image-placeholder">${t.imageFallback}</div>
+              </div>
+            </a>
+            <div class="project-content">
+              <div class="project-top">
+                <span class="project-tag" style="color:${project.labelColor || 'var(--primary)'}">${project.label || "Project"}</span>
+                <span class="project-year">${project.year || ""}</span>
+              </div>
+              <h3>${project.title}</h3>
+              <p>${description}</p>
+              <a class="project-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${t.openProject} <span>↗</span></a>
+            </div>
+          </article>`;
+      }).join("");
+      observeReveals();
+    }
+
+    function setLanguage(language) {
+      if (!translations[language]) return;
+      currentLanguage = language;
+      document.documentElement.lang = language === "ky" ? "ky" : language;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (translations[language][key] !== undefined) element.innerHTML = translations[language][key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === language);
+      });
+      renderProjects();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    const topbar = document.getElementById("topbar");
+    const star = document.getElementById("star");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    window.addEventListener("scroll", () => {
+      topbar.classList.toggle("scrolled", window.scrollY > 20);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.body.style.setProperty("--scroll-shift", `${window.scrollY * .12}px`);
+        const bg = document.body;
+        bg.style.setProperty("background-position", `center ${window.scrollY * .12}px`);
+        star.style.setProperty("--star-rot", `${window.scrollY * .04}deg`); // лёгкий поворот звезды при прокрутке
+      }
+    }, { passive: true });
+
+    let revealObserver;
+    function observeReveals() {
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => revealObserver.observe(el));
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLanguage("ru");
+    observeReveals();
+  </script>
+</body>
+</html>
